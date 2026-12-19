@@ -11,7 +11,7 @@ A single NMOS common-source stage in gpdk180 meets both specs in simulation: abo
 | `images/` | Testbench schematics, lookup curves and simulation screenshots used below |
 | `data/` | Virtuoso `.vcsv` exports of the four lookup sweeps (x, y pairs for L = 180n, 1u, 360n, 540n) |
 | `script/` | `plot_lookup_curves.py`, which redraws `images/lookup_curves.png` from `data/` |
-| `netlist/` | Spectre netlists of the final run (`input.scs`, `netlist`) |
+| `netlist/` | Spectre netlists of the final run (cs_amp_final.scs) |
 
 ## 1. Specifications and what they imply
 
