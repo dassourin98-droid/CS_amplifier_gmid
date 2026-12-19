@@ -193,7 +193,7 @@ Values interpolated from the four DC sweeps (nmos1, W = 10 µm, VDS = 0.9 V, 27 
 
 ## 5. Sizing
 
-The hand design is W = 2.2 µm, L = 180 nm, ID = 62.8 µA, with a first estimate of VGS ≈ 0.677 V.
+The hand design is W = 2.22 µm, L = 180 nm, ID = 62.8 µA, with a first estimate of VGS ≈ 0.677 V.
 
 **Drain current.** gm/ID is the transconductance obtained per ampere of bias current. Dividing the required gm by it gives the current.
 
