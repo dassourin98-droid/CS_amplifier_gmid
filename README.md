@@ -2,7 +2,7 @@
 
 Sourin Das · December 2026
 
-A single NMOS common-source stage in gpdk180 meets both specs in simulation: about 39.4 V/V of gain and a 99.87 MHz unity-gain frequency into 1 pF. The device is L = 180 nm, W = 2.22 µm, biased at 62.8 µA with Vgs = 662.4 mV. The load is an ideal current source; a PMOS-load version follows separately.
+A single NMOS common-source stage in gpdk180 meets both specs in simulation: about 39.4 V/V of gain and a 99.87 MHz unity-gain frequency into 1 pF. The device is L = 180 nm, W = 2.2 µm, biased at 62.8 µA with Vgs = 662.4 mV. The load is an ideal current source; a PMOS-load version follows separately.
 
 ## Repository layout
 
@@ -193,7 +193,7 @@ Values interpolated from the four DC sweeps (nmos1, W = 10 µm, VDS = 0.9 V, 27 
 
 ## 5. Sizing
 
-The hand design is W = 2.22 µm, L = 180 nm, ID = 62.8 µA, with a first estimate of VGS ≈ 0.677 V.
+The hand design is W = 2.2 µm, L = 180 nm, ID = 62.8 µA, with a first estimate of VGS ≈ 0.677 V.
 
 **Drain current.** gm/ID is the transconductance obtained per ampere of bias current. Dividing the required gm by it gives the current.
 
@@ -221,7 +221,7 @@ Figure 3. Amplifier testbench. The same circuit serves the DC operating point, t
 
 | Element | Setting |
 | --- | --- |
-| NMOS (NM0) | gpdk180 nmos1, W = 2.22 µm, L = 180 nm, fingers 1, multiplier 1 |
+| NMOS (NM0) | gpdk180 nmos1, W = 2.2 µm, L = 180 nm, fingers 1, multiplier 1 |
 | Load (I4) | analogLib idc, 62.8 µA, + at the supply, − at the drain |
 | Supply (V1) | 1.8 V (net labelled V\_ds in the schematic) |
 | Gate source (V0) | vsource, DC = design variable Vgs, AC magnitude 1 |
@@ -283,7 +283,7 @@ Figure 7. AC magnitude at that bias: gain 22.8 V/V and a unity-gain crossing at 
 \Delta V_{out} = -\,g_m R_{out}\, \Delta V_{GS} \approx -40\, \Delta V_{GS}
 ```
 
-**Why Vgs was off.** 0.677 V was interpolated from curves of a 10 µm device. The 2.22 µm device behaves slightly differently, and a 15 mV difference is enough to move Vout by half a volt.
+**Why Vgs was off.** 0.677 V was interpolated from curves of a 10 µm device. The 2.2 µm device behaves slightly differently, and a 15 mV difference is enough to move Vout by half a volt.
 
 **Why gain and GBW dropped.** At 0.43 V the device sits closer to the edge of saturation (VDsat ≈ 0.2 V). Its ro fell to about 38 kΩ (22.8 V/V ÷ 605 µS), and gm/ID fell to 9.6. The lower gm gives 605 µS / (2π × 1 pF) ≈ 96.3 MHz, matching the measured 96.17 MHz.
 
