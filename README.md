@@ -2,7 +2,7 @@
 
 Sourin Das · December 2026
 
-A single NMOS common-source stage in gpdk180 meets both specs in simulation: about 39.4 V/V of gain and a 99.87 MHz unity-gain frequency into 1 pF. The device is L = 180 nm, W = 2.2 µm, biased at 62.8 µA with Vgs = 662.4 mV. The load is an ideal current source; a PMOS-load version follows separately.
+A single NMOS common-source stage in gpdk180 meets both specs in simulation: about 39.4 V/V of gain and a 99.87 MHz unity-gain frequency into 1 pF. The device is L = 180 nm, W = 2.2 µm, biased at 62.8 µA with Vgs = 662.4 mV. The load is an ideal current source; a version with a PMOS current-source load is in [pmos_load/](pmos_load/).
 
 ## Repository layout
 
@@ -12,6 +12,7 @@ A single NMOS common-source stage in gpdk180 meets both specs in simulation: abo
 | `data/` | Virtuoso `.vcsv` exports of the four lookup sweeps (x, y pairs for L = 180n, 1u, 360n, 540n) |
 | `script/` | `plot_lookup_curves.py`, which redraws `images/lookup_curves.png` from `data/` |
 | `netlist/` | Spectre netlists of the final run (cs_amp_final.scs) |
+| `pmos_load/` | Second version with a PMOS current-source load: its own README, lookup data, images, netlist and PDF |
 
 ## 1. Specifications and what they imply
 
@@ -189,7 +190,7 @@ Values interpolated from the four DC sweeps (nmos1, W = 10 µm, VDS = 0.9 V, 27 
 
 1. **First choice: L = 360 nm, gm/ID = 10.** gm/gds ≈ 94 and fT ≈ 7.4 GHz. With an ideal load the gain would be about 94 V/V, three times the spec, and the corner would drop to about 1 MHz.
 2. **Final choice: L = 180 nm, gm/ID = 10.** gm/gds ≈ 40 puts the gain closest to 30 V/V with about 30% margin. fT ≈ 24 GHz is about 240× the GBW, so self-loading is negligible, and it is the smallest device.
-3. **Trade-off accepted.** With a PMOS current-source load of similar gds, the gain would halve to about 20 V/V, below spec. The PMOS-load version therefore needs L ≥ 360 nm.
+3. **Trade-off accepted.** With a PMOS current-source load of similar gds, the gain would halve to about 20 V/V, below spec. The PMOS-load version therefore needs L ≥ 360 nm; [pmos_load/](pmos_load/) confirms this, reaching 45.1 V/V with both devices at L = 360 nm.
 
 ## 5. Sizing
 
@@ -349,10 +350,10 @@ Figure 10. Final phase: 180° at low frequency, 91.4° at the 99.87 MHz unity-ga
 
 ## 9. Limitations and next steps
 
-The design holds only with an ideal load; a PMOS current-source load is the next step and needs a longer L.
+The design holds only with an ideal load. The PMOS-load version is in [pmos_load/](pmos_load/).
 
 - **Ideal load.** The gain equals the NMOS’s own gm/gds. With a PMOS load of similar gds, the gain would halve to about 20 V/V, below spec. The PMOS-load version needs L ≥ 360 nm (gm/gds ≈ 94 at gm/ID = 10).
 - **Bias set by hand.** Vgs was tuned in simulation to put Vout at 0.9 V. A real circuit needs a bias network, such as a current mirror or feedback, because 1 mV of Vgs moves Vout by about 40 mV.
 - **GBW margin.** 99.87 MHz is 0.13% under 100 MHz. If 100 MHz is a hard minimum, raise ID by about 1% (gm scales with ID at fixed gm/ID) and re-tune Vgs.
 - **Schematic tidy-up.** Label the drain net V\_out (currently net1) and the supply net VDD (currently V\_ds).
-- **Next.** Replace the ideal current source with a PMOS current-source load and repeat the flow.
+- **Next (done).** The PMOS-load version is in [pmos_load/](pmos_load/): 45.1 V/V and 99.5 MHz into 1 pF, with both devices at L = 360 nm.
